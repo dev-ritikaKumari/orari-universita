@@ -1,0 +1,45 @@
+name: Sync Orari Università
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Aggiorna orari
+        run: python aggiorna_orari.py
+
+      - name: Heartbeat mensile (1° del mese a mezzanotte UTC)
+        run: |
+          if [ "$(date -u +%d%H)" = "0100" ]; then
+            date -u +"%Y-%m-%dT%H:%M:%SZ" > heartbeat.txt
+          fi
+
+      - name: Commit e push se ci sono modifiche
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add orari.ics
+          if [ -f heartbeat.txt ]; then
+            git add heartbeat.txt
+          fi
+          if ! git diff --staged --quiet; then
+            git commit -m "Aggiorna orari lezioni"
+            git push
+          else
+            echo "Nessuna variazione rilevata."
+          fi
