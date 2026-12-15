@@ -156,7 +156,7 @@ def build_ics(impegni: list[dict]) -> str:
 def main() -> None:
     oggi = datetime.now(timezone.utc).date()
     data_inizio = datetime.combine(oggi, datetime.min.time())
-    data_fine = data_inizio + timedelta(days=90)
+    data_fine = datetime(2027, 6, 30, 23, 59, 59)
 
     impegni = fetch_impegni(data_inizio, data_fine)
     ics_content = build_ics(impegni)
