@@ -85,12 +85,12 @@
       "tipo": "Esercitazione",
       "data_inizio": "2027-01-07T15:45:00Z",
       "data_fine": "2027-01-07T18:00:00Z",
-      "aula": "Online",
+      "aula": "Aula B7 - C.da S. Chiara 50",
       "docenti": "DOMINGUEZ MARTIN Maria Ruth",
       "note": "",
-      "link_online": "https://meet.unibs.it/test-e2e",
-      "sequence": 1,
-      "dtstamp": "20261217T201443Z"
+      "link_online": "",
+      "sequence": 2,
+      "dtstamp": "20261217T202119Z"
     },
     "6a3ba554c1a33b00c2771dc0": {
       "id": "6a3ba554c1a33b00c2771dc0",
@@ -1331,14 +1331,14 @@
       "id": "6ae9b789f488cc0014c6e7e4",
       "materia": "PRINCIPLES OF MANAGEMENT",
       "tipo": "Lezione",
-      "data_inizio": "2027-01-08T14:00:00Z",
-      "data_fine": "2027-01-08T16:15:00Z",
-      "aula": "Aula TEST-99",
+      "data_inizio": "2027-01-08T08:00:00Z",
+      "data_fine": "2027-01-08T10:15:00Z",
+      "aula": "Aula D1 - Via S. Faustino 64 - Brixia",
       "docenti": "GASBARRO Federica",
       "note": "",
       "link_online": "",
-      "sequence": 1,
-      "dtstamp": "20261217T201443Z"
+      "sequence": 2,
+      "dtstamp": "20261217T202119Z"
     },
     "6b1a5b93739e1f00a12ad522": {
       "id": "6b1a5b93739e1f00a12ad522",
@@ -1365,19 +1365,6 @@
       "link_online": "",
       "sequence": 0,
       "dtstamp": "20261217T154030Z"
-    },
-    "test-e2e-20261218": {
-      "id": "test-e2e-20261218",
-      "materia": "MATHEMATICS",
-      "tipo": "Esercitazione",
-      "data_inizio": "2026-12-18T09:00:00Z",
-      "data_fine": "2026-12-18T11:00:00Z",
-      "aula": "Aula TEST-LAB",
-      "docenti": "TEST Simulazione",
-      "note": "Test E2E temporaneo",
-      "link_online": "",
-      "sequence": 0,
-      "dtstamp": "20261217T201443Z"
     }
   }
 }
