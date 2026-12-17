@@ -671,6 +671,57 @@ def build_ics(impegni: list[dict]) -> str:
     return build_ics_from_lezioni(lezioni)
 
 
+def _applica_simulazione_test_e2e(impegni: list[dict]) -> list[dict]:
+    """[TEST E2E TEMPORANEO] Simula 3 edge case reali sulla risposta Cineca."""
+    risultato = []
+    for item in impegni:
+        copia = json.loads(json.dumps(item))
+        imp_id = copia.get("id")
+        if imp_id == "6ae9b789f488cc0014c6e7e4":
+            # Edge case 1: spostamento mattina -> pomeriggio + cambio aula insieme (stesso ID)
+            copia["dataInizio"] = "2027-01-08T14:00:00.000Z"  # 15:00 CET
+            copia["dataFine"] = "2027-01-08T16:15:00.000Z"    # 17:15 CET
+            copia["aule"] = [{"descrizione": "Aula TEST-99"}]
+        elif imp_id == "6a3ba554c1a33b00c2771dbe":
+            # Edge case 2: passaggio ad aula Online (teledidattica=True, aule=[])
+            copia["aule"] = []
+            copia["teledidattica"] = True
+            copia["linkTeledidattica"] = "https://meet.unibs.it/test-e2e"
+        risultato.append(copia)
+
+    # Edge case 3: nuova Esercitazione domani con eventoId sconosciuto (riconosciuta via codice ECO0069)
+    risultato.append(
+        {
+            "id": "test-e2e-20261218",
+            "eventoId": "test-evento-id-sconosciuto",
+            "dataInizio": "2026-12-18T09:00:00.000Z",  # 10:00 CET
+            "dataFine": "2026-12-18T11:00:00.000Z",    # 12:00 CET
+            "stato": "P",
+            "indisponibilita": False,
+            "aule": [{"descrizione": "Aula TEST-LAB"}],
+            "docenti": [{"cognome": "TEST", "nome": "Simulazione"}],
+            "notePubbliche": "Test E2E temporaneo",
+            "evento": {
+                "id": "test-evento-id-sconosciuto",
+                "dettagliDidattici": [
+                    {
+                        "codice": "ECO0069",
+                        "codiceAF": "ECO0069",
+                        "nome": "MATHEMATICS",
+                        "nome_EN": "MATHEMATICS",
+                        "corsoId": CORSO_ID,
+                    }
+                ],
+                "tipoAttivita": {
+                    "codice": "ESE",
+                    "descrizione": "Esercitazione",
+                },
+            },
+        }
+    )
+    return risultato
+
+
 def main(now_utc: datetime | None = None) -> list[Notifica]:
     if "--test-notifica" in sys.argv:
         topic = os.environ.get("NTFY_TOPIC", "").strip()
@@ -693,7 +744,7 @@ def main(now_utc: datetime | None = None) -> list[Notifica]:
     data_inizio = datetime.combine(oggi_roma, datetime.min.time(), tzinfo=ROME_TZ)
     data_fine = FINE_PERIODO.replace(tzinfo=ROME_TZ)
 
-    impegni = fetch_impegni_chunked(data_inizio, data_fine)
+    impegni = _applica_simulazione_test_e2e(fetch_impegni_chunked(data_inizio, data_fine))
     new_lezioni = parse_lezioni(impegni)
 
     loaded = load_state(STATE_FILE)
