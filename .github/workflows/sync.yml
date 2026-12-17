@@ -20,7 +20,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Aggiorna orari
+      - name: Aggiorna orari e invia notifiche push
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
         run: python aggiorna_orari.py
 
       - name: Heartbeat mensile (1° del mese a mezzanotte UTC)
@@ -33,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add orari.ics
+          git add orari.ics stato_orari.json
           if [ -f heartbeat.txt ]; then
             git add heartbeat.txt
           fi
